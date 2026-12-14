@@ -326,7 +326,7 @@ function sendOrder(){
   const lines = cart.map((c, i) => {
     const p = find(c.id), sub = p.price * c.qty;
     total += sub;
-    return `${p.name} - ${money(sub)}`;
+    return `${p.name}`;
   });
   const msg = [
     `Order from ${name}`,
