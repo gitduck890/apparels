@@ -248,7 +248,7 @@ function syncButtons(){
   document.querySelectorAll("[data-add]").forEach(b => {
     const q = qtyOf(b.dataset.add);
     b.classList.toggle("on", q > 0);
-    b.textContent = q ? "Selected · " + q : "Select";
+    b.textContent = q ? "Selected" : "Select";
   });
 }
 
@@ -290,7 +290,7 @@ function renderCart(){
         <b>${p.name}</b>
         <small>${money(p.price)}</small>
         <div class="qty">
-          <span style="font-weight:600">Qty: ${c.qty}</span>
+          
           <button class="rm" data-rm="${p.id}">Remove</button>
         </div>
       </div>
@@ -326,7 +326,7 @@ function sendOrder(){
   const lines = cart.map((c, i) => {
     const p = find(c.id), sub = p.price * c.qty;
     total += sub;
-    return `${p.name} x${c.qty} - ${money(sub)}`;
+    return `${p.name} - ${money(sub)}`;
   });
   const msg = [
     `Order from ${name}`,
@@ -339,7 +339,7 @@ function sendOrder(){
 document.addEventListener("click", e => {
   const d = e.target.closest("button")?.dataset;
   if (!d) return;
-  if (d.add){ changeQty(d.add, 1); toast(find(d.add).name + " added to your order"); }
+  if (d.add && !qtyOf(d.add)){ changeQty(d.add, 1); toast(find(d.add).name + " added to your order"); }
   if (d.inc) changeQty(d.inc, 1);
   if (d.dec) changeQty(d.dec, -1);
   if (d.rm)  changeQty(d.rm, -qtyOf(d.rm));
@@ -364,7 +364,7 @@ document.querySelectorAll(".tab").forEach(b => {
   if (p) b.innerHTML = `${b.textContent} <small>${CURRENCY} ${p}</small>`;
 });
 checkImages().then(() => {
-  cart = cart.filter(c => find(c.id)?.ok && c.qty > 0);
+  cart = cart.filter(c => find(c.id)?.ok && c.qty > 0).map(c => ({id: c.id, qty: 1}));
   saveCart();
   renderGrid();
   renderCart();
