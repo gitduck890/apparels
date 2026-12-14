@@ -290,11 +290,7 @@ function renderCart(){
         <b>${p.name}</b>
         <small>${money(p.price)}</small>
         <div class="qty">
-          <div class="stepper">
-            <button data-dec="${p.id}" aria-label="Decrease quantity">−</button>
-            <span>${c.qty}</span>
-            <button data-inc="${p.id}" aria-label="Increase quantity">+</button>
-          </div>
+          <span style="font-weight:600">Qty: ${c.qty}</span>
           <button class="rm" data-rm="${p.id}">Remove</button>
         </div>
       </div>
@@ -330,17 +326,12 @@ function sendOrder(){
   const lines = cart.map((c, i) => {
     const p = find(c.id), sub = p.price * c.qty;
     total += sub;
-    return `${i + 1}. ${p.name} x${c.qty} = ${money(sub)}`;
+    return `${p.name} x${c.qty} - ${money(sub)}`;
   });
   const msg = [
-    `New order from ${STORE_NAME} website`,
-    ``,
-    `Name: ${name}`,
-    ``,
+    `Order from ${name}`,
     ...lines,
-    ``,
-    `Total: ${money(total)}`,
-    `Payment: On delivery`
+    `Total: ${money(total)}`
   ].join("\n");
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
